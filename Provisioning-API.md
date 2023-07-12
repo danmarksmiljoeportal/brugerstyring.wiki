@@ -19,7 +19,7 @@ BS2 External API based on 2 below claims to authorize the endpoint
 ##How to use Provisioning API
 ### 1. Postman (client credentials flow)
 
-Download Postman file and import it into your Postman application.
+Download Postman file [BS2ProvisioningAPI.postman_collection.json](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
 
 #### Get access token from the dedicated connection (with client secret) on Identify with static claim rules.
 
