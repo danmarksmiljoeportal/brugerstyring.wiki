@@ -1,1 +1,18 @@
-Todo
+# Provisioning API
+## Prerequisite
+**Authentication & Authorization**
+BS2 External API based on 2 below claims to authorize the endpoint
+
+| Type | Usage |
+| ------ | ------ |
+| vat | The organization of request user |
+| role | **brugerstyring_reader**: access the BS2 External API to obtain data their organization (GET) |
+|      | **brugerstyring_local_admin**: access the BS2 External API to CRUD data (GET, POST, PUT, DELETE) |
+
+**BS2 External API endpoints**
+
+| Environment | Endpoint | Swagger | 
+| ------ | ------ | ------ |
+| UDV | https://b0802-udv-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
+| TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
+| PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
