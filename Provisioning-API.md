@@ -21,6 +21,9 @@ BS2 External API based on 2 below claims to authorize the endpoint
 
 Download Postman file [BS2ProvisioningAPI.postman_collection.json](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
 
+Select **Collection -> Variables**. The Variables dialog box will appear, displaying the configuration variables for the collection.
+![variables collection](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/Images/ProvisioningAPI/variables_collection.png)
+
 #### Get access token from the dedicated connection (with client secret) on Identify with static claim rules.
 
 
