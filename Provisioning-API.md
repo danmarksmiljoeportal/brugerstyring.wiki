@@ -1,4 +1,3 @@
-# Provisioning API
 ## Prerequisite
 **Authentication & Authorization**
 BS2 External API based on 2 below claims to authorize the endpoint
