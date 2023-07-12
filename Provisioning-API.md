@@ -15,3 +15,13 @@ BS2 External API based on 2 below claims to authorize the endpoint
 | UDV | https://b0802-udv-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
 | TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
 | PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
+
+##How to use Provisioning API
+### 1. Postman (client credentials flow)
+
+Download Postman file and import it into your Postman application.
+
+#### Get access token from the dedicated connection (with client secret) on Identify with static claim rules.
+
+
+
