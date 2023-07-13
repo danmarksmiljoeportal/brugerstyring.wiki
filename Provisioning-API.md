@@ -5,8 +5,8 @@ BS2 External API based on 2 below claims to authorize the endpoint
 | Type | Usage |
 | ------ | ------ |
 | vat | The organization of request user |
-| role | **brugerstyring_reader**: access the BS2 External API to obtain data their organization (GET) |
-|      | **brugerstyring_local_admin**: access the BS2 External API to CRUD data (GET, POST, PUT, DELETE) |
+| role | **brugerstyring_reader**: access the BS2 External API to obtain data their organization |
+|      | **brugerstyring_local_admin**: access the BS2 External API to obtain data, can add or remove any role assigned, user to their organization |
 
 **BS2 External API endpoints**
 
@@ -16,15 +16,135 @@ BS2 External API based on 2 below claims to authorize the endpoint
 | TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
 | PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
 
-##How to use Provisioning API
+## How to use Provisioning API
 ### 1. Postman (client credentials flow)
 
-Download Postman file [BS2ProvisioningAPI.postman_collection.json](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
+Download Postman file [BS2ProvisioningAPI.postman_collection.json](./PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
 
 Select **Collection -> Variables**. The Variables dialog box will appear, displaying the configuration variables for the collection.
-![variables collection](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/Images/ProvisioningAPI/variables_collection.png)
 
-#### Get access token from the dedicated connection (with client secret) on Identify with static claim rules.
+![variables_collection](./Images/ProvisioningAPI/variables_collection.png)
+
+#### a. Get access token from the dedicated connection (with client secret) on Identify with static claim rules**
+
+Edit the values of **client_id** and **client_secret** with the provided credentials. After editing, make sure to save the changes by pressing Ctrl + S (or Command + S on Mac) to save the updated configuration.
+
+![edit_clientid_client_secret](./Images/ProvisioningAPI/edit_clientid_client_secret.png)
+
+Select request **GET Access token**, in the URL and Body tab, your variable config in Collection will use in it. Click **Send** to get **access_token**
+
+![edit_clientid_client_secret](./Images/ProvisioningAPI/edit_clientid_client_secret.png)
+
+![call_oauthCC_success](./Images/ProvisioningAPI/call_oauthCC_success.png)
+
+Copy the **access_token** above and paste it into the **access_token** variable in your collection
+
+![edit_access_token](./Images/ProvisioningAPI/edit_access_token.png)
+
+We can call method to BS2 External API endpoints with Authorization header as below
+
+![header_accestoken](./Images/ProvisioningAPI/header_accestoken.png)
+
+**curl**
+
+``` 
+curl --location 'https://dev.test.miljoeportal.dk/runtime/oauth2/token.idp' \
+--header 'content-type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=client_credentials' \
+--data-urlencode 'client_id=test_client_id' \
+--data-urlencode 'client_secret=test_client_secret'
+```
 
 
+#### b. Creating a single user
 
+![create_user_api](./Images/ProvisioningAPI/create_user_api.png)
+
+**curl**
+
+``` 
+curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer IeAYstA2HybQW3luZtO5zGvlfYhFPMlEb_91weEDdoA' \
+--header 'Cookie: ARRAffinity=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b; ARRAffinitySameSite=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b' \
+--data-raw '{
+    "users": [
+        {
+            "email": "testxx@gmail.com",
+            "firstName": "IT",
+            "lastName": "Test",
+            "externalUserId": "12332456"
+        }
+    ]
+}'
+```
+
+#### c. Assign a role assignment (RA) to a user
+
+![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
+
+**curl**
+
+``` 
+curl --location --request PUT 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
+--data '{
+    "userRoleAssignments": [
+        {
+            "roleId": "75556FEF-C910-4E1D-A9C0-B89BAFD5272B",
+            "expirationTime": "2023-07-13T19:23:11.794Z"
+        }
+    ]
+}'
+```
+
+#### d. Remove a RA from a user
+
+![remove_role_assignment_user_api](./Images/ProvisioningAPI/remove_role_assignment_user_api.png)
+
+**curl**
+
+``` 
+curl --location --request DELETE 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments/2AA434E6-8E68-4D35-8981-D3D8C19631D3' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9..MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
+--data ''
+```
+
+#### e. Read all available roles
+
+![read_all_available_roles](./Images/ProvisioningAPI/read_all_available_roles.png)
+
+**curl**
+```
+curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/roles' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJEA6vjTo9eR3Mbc1oYGkpis5gQ' \
+--header 'Cookie: ARRAffinity=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b; ARRAffinitySameSite=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b' \
+--data ''
+```
+
+#### f. Read role assignments for a user
+
+![read_role_assignments_user_api](./Images/ProvisioningAPI/read_role_assignments_user_api.png)
+
+**curl**
+```
+curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9K-U7LXR00_wfv0Pom4-TDeBeYA_g' \
+--data ''
+```
+
+### 2. Call BS2 External API by Swagger (Code flow)
+
+Go to **BS2 External API swagger**
+
+Sign in by clicking **Authorize** button and input credential information. We are using Identify for authenticating and return static claims.
+
+![swagger_authen](./Images/ProvisioningAPI/swagger_authen.png)
+
+We can run all endpoints by clicking on **"Try it out"** button
+
+![try_swagger_endpoint](./Images/ProvisioningAPI/try_swagger_endpoint.png)
