@@ -55,7 +55,6 @@ curl --location 'https://dev.test.miljoeportal.dk/runtime/oauth2/token.idp' \
 --data-urlencode 'client_secret=test_client_secret'
 ```
 
-
 #### b. Creating a single user
 
 ![create_user_api](./Images/ProvisioningAPI/create_user_api.png)
@@ -79,6 +78,89 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users'
 }'
 ```
 
+**Sample C# source code**
+
+``` C#
+//Model
+public class CreateOrganizationUserCommand
+{
+    public string Email { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public string ExternalUserId { get; set; }
+}
+
+public class CreateOrganizationUsersCommand
+{
+    public IList<CreateOrganizationUserCommand> Users { get; set; }
+}
+
+public class UserView
+{
+    public Guid Id { get; set; }
+    public Guid OrganizationId { get; set; }
+    public string Email { get; set; }
+    public string Firstname { get; set; }
+    public string Lastname { get; set; }
+    public string Description { get; set; }
+}
+
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public async Task CreateUser()
+{
+
+    try
+    {
+        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        var request = new CreateOrganizationUsersCommand
+        {
+            Users = new List<CreateOrganizationUserCommand>()
+            {
+                new CreateOrganizationUserCommand()
+                {
+                    Email = "testuser@gmail.com",
+                    ExternalUserId = "123456",
+                    FirstName = "Test",
+                    LastName = "Test",
+                }
+            }
+        };
+
+        var jsonRequest = JsonConvert.SerializeObject(request);
+        var httpContent = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+
+        HttpResponseMessage response = await httpClient.PostAsync("/users", httpContent);
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<List<UserView>>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex.Message);
+    }
+}
+```
+
 #### c. Assign a role assignment (RA) to a user
 
 ![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
@@ -99,6 +181,92 @@ curl --location --request PUT 'https://b0802-udv-external-backend-app.azurewebsi
 }'
 ```
 
+**Sample C# source code**
+
+``` C#
+//Model
+public class UpdateUserRoleAssignmentsCommand
+{
+    public IList<UpdateUserRoleAssignmentCommand> UserRoleAssignments { get; set; } = null!;
+}
+
+public class UpdateUserRoleAssignmentCommand
+{
+    public Guid RoleId { get; set; }
+
+    public DateTime? ExpirationTime { get; set; }
+}
+
+public class UserRoleAssignmentView
+{
+    public RoleView Role { get; set; }
+    public DateTime? ExpirationTime { get; set; }
+}
+
+public class RoleView
+{
+    public Guid Id { get; set; }
+    public string Attribute { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public Guid ApplicationId { get; set; }
+}
+
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public async Task AssignRoleAssignment()
+{
+    try
+    {
+        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        string externalUserId = "{{external_user_id}}";
+
+        var request = new UpdateUserRoleAssignmentsCommand
+        {
+            UserRoleAssignments = new List<UpdateUserRoleAssignmentCommand>()
+            {
+                new UpdateUserRoleAssignmentCommand
+                {
+                    RoleId = new Guid("75556FEF-C910-4E1D-A9C0-B89BAFD5272B"),
+                    ExpirationTime = DateTime.UtcNow.AddHours(1)
+                },
+            }
+        };
+
+        var jsonRequest = JsonConvert.SerializeObject(request);
+        var httpContent = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+
+        HttpResponseMessage response = await httpClient.PutAsync($"/users/{externalUserId}/role-assignments", httpContent);
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<List<UserRoleAssignmentView>>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex.Message);
+    }
+}
+```
+
 #### d. Remove a RA from a user
 
 ![remove_role_assignment_user_api](./Images/ProvisioningAPI/remove_role_assignment_user_api.png)
@@ -110,6 +278,51 @@ curl --location --request DELETE 'https://b0802-udv-external-backend-app.azurewe
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9..MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data ''
+```
+
+**Sample C# source code**
+
+``` C#
+//Model
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public async Task RemoveRoleAssignment()
+{
+    try
+    {
+        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        string externalUserId = "1231456";
+        string roleId = "B9E5FFB1-D960-4441-98E7-98FA86258293";
+
+        HttpResponseMessage response = await httpClient.DeleteAsync($"/users/{externalUserId}/role-assignments/{roleId}");
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<string>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex.Message);
+    }
+}
 ```
 
 #### e. Read all available roles
@@ -125,6 +338,57 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/roles'
 --data ''
 ```
 
+**Sample C# source code**
+
+``` C#
+//Model
+public class RoleView
+{
+    public Guid Id { get; set; }
+    public string Attribute { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public Guid ApplicationId { get; set; }
+}
+
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public static async Task ReadAllAvailableRoles()
+{
+    try
+    {
+        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        HttpResponseMessage response = await httpClient.GetAsync("/roles");
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<List<RoleView>>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex.Message);
+    }
+}
+```
+
 #### f. Read role assignments for a user
 
 ![read_role_assignments_user_api](./Images/ProvisioningAPI/read_role_assignments_user_api.png)
@@ -137,6 +401,64 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users/
 --data ''
 ```
 
+**Sample C# source code**
+
+``` C#
+//Model
+public class UserRoleAssignmentView
+{
+    public RoleView Role { get; set; }
+    public DateTime? ExpirationTime { get; set; }
+}
+
+public class RoleView
+{
+    public Guid Id { get; set; }
+    public string Attribute { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public Guid ApplicationId { get; set; }
+}
+
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public static async Task ListRoleAssignmentForUser()
+{
+    try
+    {
+        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+        
+        string externalUserId = "1231456";
+
+        HttpResponseMessage response = await httpClient.GetAsync($"/users/{externalUserId}/role-assignments");
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<List<UserRoleAssignmentView>>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex.Message);
+    }
+}
+```
 ### 2. Call BS2 External API by Swagger (Code flow)
 
 Go to **BS2 External API swagger**
