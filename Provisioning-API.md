@@ -571,7 +571,7 @@ public static async Task ListRoleAssignmentForUser()
 ```
 #### g. Full synchronization of role assignments for a user
 
-First, we need to [retrieve the available roles](#f-read-role-assignments-for-a-user)
+First, we need to [retrieve the available roles](#e-read-all-available-roles)
 
 Next, filter your roles input to match the roles in the available roles of BS2.
 
