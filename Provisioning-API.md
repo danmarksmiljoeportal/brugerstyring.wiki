@@ -94,7 +94,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IUserService.CreateUser <br/> 
 
     API Layer ->> Application Layer: CreateUser()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: CreateUser()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -219,7 +219,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
 
     API Layer ->> Application Layer: UpdateUserRoleAssignments()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -340,7 +340,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IUserService.RemoveUserRoleAssignments <br/> 
 
     API Layer ->> Application Layer: RemoveUserRoleAssignments()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: RemoveUserRoleAssignments()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -420,7 +420,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IRoleService.ListOrganizationRoles <br/> 
 
     API Layer ->> Application Layer: ListOrganizationRoles()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: ListOrganizationRoles()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -478,7 +478,7 @@ public async Task ReadAllAvailableRoles()
 }
 ```
 
-#### f. Read role assignments for a user
+#### f. Read role assignments of a user
 
 ![read_role_assignments_user_api](./Images/ProvisioningAPI/read_role_assignments_user_api.png)
 
@@ -505,7 +505,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IUserService.ListUserRoleAssignments<br/> 
 
     API Layer ->> Application Layer: ListUserRoleAssignments()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: ListUserRoleAssignments()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -587,7 +587,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IRoleService.ListOrganizationRoles <br/> 
 
     API Layer ->> Application Layer: ListOrganizationRoles()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: ListOrganizationRoles()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
@@ -600,7 +600,7 @@ sequenceDiagram
     API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
 
     API Layer ->> Application Layer: UpdateUserRoleAssignments()
-    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
     Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
