@@ -186,11 +186,11 @@ sequenceDiagram
                     Main Identify ->> BS2 API: Check exist CVR in BS2
                     BS2 API -->> Main Identify: Response check CVR
                     rect rgb(56, 195, 255)
-                        alt CVR is exists
+                        alt CVR exists
                             Main Identify ->> BS2 API: Check exist account
                             BS2 API -->> Main Identify: Response check exist account
                             rect rgb(56, 195, 126)
-                                alt Account is exists
+                                alt Account exists
                                     Main Identify ->> BS2 API: Update {first, last} attributes on account in BS
                                     Main Identify ->> Main Identify: Set claim set to {ID} from BS
                                 else
