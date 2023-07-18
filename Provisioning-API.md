@@ -1,12 +1,13 @@
 ## Prerequisite
 **Authentication & Authorization**
-BS2 External API based on 2 below claims to authorize the endpoint
+
+To authenticate and authorize access to the BS2 External API, it relies on the two claims mentioned below in order to authorize the endpoint.
 
 | Type | Usage |
 | ------ | ------ |
 | vat | The organization of request user |
-| role | **brugerstyring_reader**: access the BS2 External API to obtain data their organization |
-|      | **brugerstyring_local_admin**: access the BS2 External API to add or remove any role assigned, user to their organization|
+| role | **brugerstyring_reader**: access the BS2 External API and retrieve data for their organization |
+|      | **brugerstyring_local_admin**: access the BS2 External API and add or remove user,  roles assigned to users within their organization |
 
 **BS2 External API endpoints**
 
@@ -19,19 +20,19 @@ BS2 External API based on 2 below claims to authorize the endpoint
 ## How to use Provisioning API
 ### 1. Postman (client credentials flow)
 
-Download Postman file [BS2ProvisioningAPI.postman_collection.json](./PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
+Download the file [BS2ProvisioningAPI.postman_collection.json](./PostmanFile/BS2ProvisioningAPI.postman_collection.json) and import it into your Postman application.
 
 Select **Collection -> Variables**. The Variables dialog box will appear, displaying the configuration variables for the collection.
 
 ![variables_collection](./Images/ProvisioningAPI/variables_collection.png)
 
-#### a. Get access token from the dedicated connection (with client secret) on Identify with static claim rules**
+#### a. Get an access token using OAuth client credentials grant
 
 Edit the values of **client_id** and **client_secret** with the provided credentials. After editing, make sure to save the changes by pressing Ctrl + S (or Command + S on Mac) to save the updated configuration.
 
 ![edit_clientid_client_secret](./Images/ProvisioningAPI/edit_clientid_client_secret.png)
 
-Select request **GET Access token**, in the URL and Body tab, your variable config in Collection will use in it. Click **Send** to get **access_token**
+Select the request **GET Access token**, in the URL and Body tab, your variable config in Collection will use in it. Click **Send** to get **access_token**
 
 ![edit_clientid_client_secret](./Images/ProvisioningAPI/edit_clientid_client_secret.png)
 
@@ -178,12 +179,12 @@ public async Task CreateUser()
     }
     catch (Exception ex)
     {
-        Console.WriteLine("An error occurred: " + ex.Message);
+        Console.WriteLine("An error occurred: " + ex);
     }
 }
 ```
 
-#### c. Assign a role assignment (RA) to a user
+#### c. Assign role assignments to a user
 
 ![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
 
@@ -306,7 +307,7 @@ public async Task AssignRoleAssignment()
     }
     catch (Exception ex)
     {
-        Console.WriteLine("An error occurred: " + ex.Message);
+        Console.WriteLine("An error occurred: " + ex);
     }
 }
 ```
@@ -386,7 +387,7 @@ public async Task RemoveRoleAssignment()
     }
     catch (Exception ex)
     {
-        Console.WriteLine("An error occurred: " + ex.Message);
+        Console.WriteLine("An error occurred: " + ex);
     }
 }
 ```
@@ -472,7 +473,7 @@ public async Task ReadAllAvailableRoles()
     }
     catch (Exception ex)
     {
-        Console.WriteLine("An error occurred: " + ex.Message);
+        Console.WriteLine("An error occurred: " + ex);
     }
 }
 ```
@@ -565,18 +566,13 @@ public static async Task ListRoleAssignmentForUser()
     }
     catch (Exception ex)
     {
-        Console.WriteLine("An error occurred: " + ex.Message);
+        Console.WriteLine("An error occurred: " + ex);
     }
 }
 ```
 #### g. Full synchronization of role assignments for a user
 
-First, we need to [retrieve the available roles](#f-read-role-assignments-for-a-user)
-
-Next, filter your roles input to match the roles in the available roles of BS2.
-
-The concept of the [PUT /users/{externalUserId}/role-assignments](#c-assign-a-role-assignment-ra-to-a-user) is that **all existing user's role assignments in the context organization will be deleted before updating**. Therefore, we will utilize the API to synchronize the role assignments from the municipality IAM to BS2.
-
+To synchronize role assignments of a user from your local IAM to the BS2, you can use the `PUT /users/{externalUserId}/role-assignments` endpoint. The endpoint works by deleting all existing role assignments of the user in the context organization before updating new role assignments. Because the list of available roles may have changed since the last synchronization, you can use the `GET /roles` endpoint to [read all available roles](#e-read-all-available-roles) first.
 
 ``` mermaid
 sequenceDiagram
@@ -615,7 +611,7 @@ sequenceDiagram
 
 Go to **BS2 External API swagger**
 
-Sign in by clicking **Authorize** button and input credential information. We are using Identify for authenticating and return static claims.
+Sign in by clicking **Authorize** button and input credential information. We are using Identify for authenticating.
 
 ![swagger_authen](./Images/ProvisioningAPI/swagger_authen.png)
 
