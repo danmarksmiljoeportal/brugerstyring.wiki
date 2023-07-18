@@ -571,11 +571,11 @@ public static async Task ListRoleAssignmentForUser()
 ```
 #### g. Full synchronization of role assignments for a user
 
-First, we need to retrieve the available roles.
+First, we need to [retrieve the available roles](#f-read-role-assignments-for-a-user)
 
 Next, filter your roles input to match the roles in the available roles of BS2.
 
-The concept of the PUT /users/{externalUserId}/role-assignments API is that all existing user's role assignments in the context organization will be deleted before updating. Therefore, we will utilize the API to synchronize the role assignments from the municipality IAM to BS2.
+The concept of the [PUT /users/{externalUserId}/role-assignments](#c-assign-a-role-assignment-ra-to-a-user) is that **all existing user's role assignments in the context organization will be deleted before updating**. Therefore, we will utilize the API to synchronize the role assignments from the municipality IAM to BS2.
 
 
 ``` mermaid
