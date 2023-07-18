@@ -6,7 +6,7 @@ BS2 External API based on 2 below claims to authorize the endpoint
 | ------ | ------ |
 | vat | The organization of request user |
 | role | **brugerstyring_reader**: access the BS2 External API to obtain data their organization |
-|      | **brugerstyring_local_admin**: access the BS2 External API to obtain data, can add or remove any role assigned, user to their organization |
+|      | **brugerstyring_local_admin**: access the BS2 External API to add or remove any role assigned, user to their organization|
 
 **BS2 External API endpoints**
 
@@ -76,6 +76,28 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users'
         }
     ]
 }'
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: POST /users
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.CreateUser <br/> 
+
+    API Layer ->> Application Layer: CreateUser()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: CreateUser()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
 ```
 
 **Sample C# source code**
@@ -181,6 +203,28 @@ curl --location --request PUT 'https://b0802-udv-external-backend-app.azurewebsi
 }'
 ```
 
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: PUT /users/{externalUserId}/role-assignments
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
+
+    API Layer ->> Application Layer: UpdateUserRoleAssignments()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+```
+
 **Sample C# source code**
 
 ``` C#
@@ -280,6 +324,28 @@ curl --location --request DELETE 'https://b0802-udv-external-backend-app.azurewe
 --data ''
 ```
 
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: DELETE /users/{externalUserId}/role-assignments/{roleId}
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.RemoveUserRoleAssignments <br/> 
+
+    API Layer ->> Application Layer: RemoveUserRoleAssignments()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: RemoveUserRoleAssignments()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+```
+
 **Sample C# source code**
 
 ``` C#
@@ -338,6 +404,28 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/roles'
 --data ''
 ```
 
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: GET /roles
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IRoleService.ListOrganizationRoles <br/> 
+
+    API Layer ->> Application Layer: ListOrganizationRoles()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: ListOrganizationRoles()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+```
+
 **Sample C# source code**
 
 ``` C#
@@ -358,7 +446,7 @@ public class ErrorResponse
 }
 
 //Action
-public static async Task ReadAllAvailableRoles()
+public async Task ReadAllAvailableRoles()
 {
     try
     {
@@ -399,6 +487,28 @@ curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users/
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9K-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data ''
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: GET /users/{externalUserId}/role-assignments
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.ListUserRoleAssignments<br/> 
+
+    API Layer ->> Application Layer: ListUserRoleAssignments()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: ListUserRoleAssignments()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
 ```
 
 **Sample C# source code**
@@ -459,6 +569,48 @@ public static async Task ListRoleAssignmentForUser()
     }
 }
 ```
+#### g. Full synchronization of role assignments for a user
+
+First, we need to retrieve the available roles.
+
+Next, filter your roles input to match the roles in the available roles of BS2.
+
+The concept of the PUT /users/{externalUserId}/role-assignments API is that all existing user's role assignments in the context organization will be deleted before updating. Therefore, we will utilize the API to synchronize the role assignments from the municipality IAM to BS2.
+
+
+``` mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: GET /roles
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IRoleService.ListOrganizationRoles <br/> 
+
+    API Layer ->> Application Layer: ListOrganizationRoles()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: ListOrganizationRoles()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+
+    Client -> Client: Filter available roles matching with the Response
+
+    Client->> API Layer: PUT /users/{externalUserId}/role-assignments
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
+
+    API Layer ->> Application Layer: UpdateUserRoleAssignments()
+    Application Layer ->> Application Layer: Validate CVR <br/> Do model validate<br/> 
+    Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+```
+
 ### 2. Call BS2 External API by Swagger (Code flow)
 
 Go to **BS2 External API swagger**
