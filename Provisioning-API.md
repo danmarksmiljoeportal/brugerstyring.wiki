@@ -14,8 +14,8 @@ To authenticate and authorize access to the BS2 External API, it relies on the t
 | Environment | Endpoint | Swagger | 
 | ------ | ------ | ------ |
 | UDV | https://b0802-udv-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
-| TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
-| PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
+| TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-test-external-backend-app.azurewebsites.net/swagger/index.html |
+| PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-prod-external-backend-app.azurewebsites.net/swagger/index.html |
 
 ## How to use Provisioning API
 ### 1. Postman (client credentials flow)
