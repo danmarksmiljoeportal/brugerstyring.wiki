@@ -1,6 +1,6 @@
 ## Prerequisite
 **Postman Collection**
-- Download the file [BS2-Test-Provision-API](./PostmanFile/BS2-Test-Provision-API v1.0.postman_collection.json) and import it into your Postman application.
+- Download the file [BS2-Test-Provision-API](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/PostmanFile/BS2-Test-Provision-API%20v1.0.postman_collection.json) and import it into your Postman application.
 
 **Authentication & Authorization**
 
@@ -34,7 +34,7 @@ To authenticate and authorize access to the BS2 External API, it relies on the t
 | ------ | ------ |
 | BASE_URL | The base URL of testing, you may select one of URL for UDV, TEST, PROD from above table |
 | IDP_URL | URL of IDP to authenticate and authorize, currently we have TEST and PRO environment |
-| **IDP_client_id** | Enter your client_id to connect to IDP |
+| **IDP_client_id** | Enter your client_id to connect to IDP. Ensure that the client_id has brugerstyring_local_admin role |
 | **IDP_client_secret** | Enter your client_secret to connect to IDP |
 | IDP_grant_type | Default is `client_credentials` |
 | Email_Prefix | Prefix that will be appended to email address, so that in case there is dirty data after test, we may base on this value to cleanup |
@@ -42,6 +42,7 @@ To authenticate and authorize access to the BS2 External API, it relies on the t
 ### Run The Test
 
 - Select the collection and click on Run
+
 ![image](https://github.com/danmarksmiljoeportal/brugerstyring/assets/136180193/e5695c88-d7f7-4ab5-a81a-5adaafb7c6ea)
 
 ![image](https://github.com/danmarksmiljoeportal/brugerstyring/assets/136180193/34222c68-419c-4e30-bc85-9ebc8361c66d)
