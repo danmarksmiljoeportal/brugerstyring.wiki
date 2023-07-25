@@ -13,7 +13,6 @@ To authenticate and authorize access to the BS2 External API, it relies on the t
 
 | Environment | Endpoint | Swagger | 
 | ------ | ------ | ------ |
-| UDV | https://b0802-udv-external-backend-app.azurewebsites.net | https://b0802-udv-external-backend-app.azurewebsites.net/swagger/index.html |
 | TEST | https://b0802-test-external-backend-app.azurewebsites.net | https://b0802-test-external-backend-app.azurewebsites.net/swagger/index.html |
 | PROD | https://b0802-prod-external-backend-app.azurewebsites.net | https://b0802-prod-external-backend-app.azurewebsites.net/swagger/index.html |
 
@@ -49,7 +48,7 @@ We can call method to BS2 External API endpoints with Authorization header as be
 **curl**
 
 ``` 
-curl --location 'https://dev.test.miljoeportal.dk/runtime/oauth2/token.idp' \
+curl --location 'https://log-in.test.miljoeportal.dk/runtime/oauth2/token.idp' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data-urlencode 'grant_type=client_credentials' \
 --data-urlencode 'client_id=test_client_id' \
@@ -63,7 +62,7 @@ curl --location 'https://dev.test.miljoeportal.dk/runtime/oauth2/token.idp' \
 **curl**
 
 ``` 
-curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users' \
+curl --location 'https://b0802-test-external-backend-app.azurewebsites.net/users' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer IeAYstA2HybQW3luZtO5zGvlfYhFPMlEb_91weEDdoA' \
 --header 'Cookie: ARRAffinity=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b; ARRAffinitySameSite=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b' \
@@ -140,7 +139,7 @@ public async Task CreateUser()
 
     try
     {
-        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string baseURL = "https://b0802-test-external-backend-app.azurewebsites.net";
         string accessToken = "{{your_access_token}}";
 
         HttpClient httpClient = new HttpClient();
@@ -191,7 +190,7 @@ public async Task CreateUser()
 **curl**
 
 ``` 
-curl --location --request PUT 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
+curl --location --request PUT 'https://b0802-test-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data '{
@@ -268,7 +267,7 @@ public async Task AssignRoleAssignment()
 {
     try
     {
-        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string baseURL = "https://b0802-test-external-backend-app.azurewebsites.net";
         string accessToken = "{{your_access_token}}";
 
         HttpClient httpClient = new HttpClient();
@@ -319,7 +318,7 @@ public async Task AssignRoleAssignment()
 **curl**
 
 ``` 
-curl --location --request DELETE 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments/2AA434E6-8E68-4D35-8981-D3D8C19631D3' \
+curl --location --request DELETE 'https://b0802-test-external-backend-app.azurewebsites.net/users/1231456/role-assignments/2AA434E6-8E68-4D35-8981-D3D8C19631D3' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9..MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data ''
@@ -362,7 +361,7 @@ public async Task RemoveRoleAssignment()
 {
     try
     {
-        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string baseURL = "https://b0802-test-external-backend-app.azurewebsites.net";
         string accessToken = "{{your_access_token}}";
 
         HttpClient httpClient = new HttpClient();
@@ -398,7 +397,7 @@ public async Task RemoveRoleAssignment()
 
 **curl**
 ```
-curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/roles' \
+curl --location 'https://b0802-test-external-backend-app.azurewebsites.net/roles' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJEA6vjTo9eR3Mbc1oYGkpis5gQ' \
 --header 'Cookie: ARRAffinity=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b; ARRAffinitySameSite=40fc15413fa8d173064167bbda383f5287d379b2d61b3ef3bd108f33e8f6768b' \
@@ -451,7 +450,7 @@ public async Task ReadAllAvailableRoles()
 {
     try
     {
-        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string baseURL = "https://b0802-test-external-backend-app.azurewebsites.net";
         string accessToken = "{{your_access_token}}";
 
         HttpClient httpClient = new HttpClient();
@@ -484,7 +483,7 @@ public async Task ReadAllAvailableRoles()
 
 **curl**
 ```
-curl --location 'https://b0802-udv-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
+curl --location 'https://b0802-test-external-backend-app.azurewebsites.net/users/1231456/role-assignments' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9K-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data ''
@@ -542,7 +541,7 @@ public static async Task ListRoleAssignmentForUser()
 {
     try
     {
-        string baseURL = "https://b0802-udv-external-backend-app.azurewebsites.net";
+        string baseURL = "https://b0802-test-external-backend-app.azurewebsites.net";
         string accessToken = "{{your_access_token}}";
 
         HttpClient httpClient = new HttpClient();
