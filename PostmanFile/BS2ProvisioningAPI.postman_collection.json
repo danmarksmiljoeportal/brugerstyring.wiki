@@ -1,10 +1,9 @@
 {
 	"info": {
-		"_postman_id": "5acd629f-193b-4691-9879-fac21faca898",
+		"_postman_id": "9dea97c2-945b-4592-bfc5-9f696018f916",
 		"name": "BS2ProvisioningAPI",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "10922431",
-		"_collection_link": "https://planetary-shadow-425513.postman.co/workspace/Team-Workspace~a0b1c73a-78d6-4f09-898b-280a88d297fb/collection/10922431-5acd629f-193b-4691-9879-fac21faca898?action=share&creator=10922431&source=collection_link"
+		"_exporter_id": "10922431"
 	},
 	"item": [
 		{
@@ -77,9 +76,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{BASE_URL_UDV}}/users",
+					"raw": "{{BASE_URL_TEST}}/users",
 					"host": [
-						"{{BASE_URL_UDV}}"
+						"{{BASE_URL_TEST}}"
 					],
 					"path": [
 						"users"
@@ -113,9 +112,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{BASE_URL_UDV}}/users/{{ExternalUserId}}/role-assignments",
+					"raw": "{{BASE_URL_TEST}}/users/{{ExternalUserId}}/role-assignments",
 					"host": [
-						"{{BASE_URL_UDV}}"
+						"{{BASE_URL_TEST}}"
 					],
 					"path": [
 						"users",
@@ -151,9 +150,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{BASE_URL_UDV}}/users/{{ExternalUserId}}/role-assignments/{{RoleId}}",
+					"raw": "{{BASE_URL_TEST}}/users/{{ExternalUserId}}/role-assignments/{{RoleId}}",
 					"host": [
-						"{{BASE_URL_UDV}}"
+						"{{BASE_URL_TEST}}"
 					],
 					"path": [
 						"users",
@@ -193,9 +192,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{BASE_URL_UDV}}/users/{{ExternalUserId}}/role-assignments",
+					"raw": "{{BASE_URL_TEST}}/users/{{ExternalUserId}}/role-assignments",
 					"host": [
-						"{{BASE_URL_UDV}}"
+						"{{BASE_URL_TEST}}"
 					],
 					"path": [
 						"users",
@@ -234,9 +233,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{BASE_URL_UDV}}/roles",
+					"raw": "{{BASE_URL_TEST}}/roles",
 					"host": [
-						"{{BASE_URL_UDV}}"
+						"{{BASE_URL_TEST}}"
 					],
 					"path": [
 						"roles"
@@ -268,11 +267,6 @@
 	],
 	"variable": [
 		{
-			"key": "BASE_URL_UDV",
-			"value": "https://b0802-udv-external-backend-app.azurewebsites.net",
-			"type": "string"
-		},
-		{
 			"key": "BASE_URL_TEST",
 			"value": "https://b0802-test-external-backend-app.azurewebsites.net",
 			"type": "string"
@@ -284,12 +278,12 @@
 		},
 		{
 			"key": "IDP_URL_TEST",
-			"value": "https://dev.test.miljoeportal.dk",
+			"value": "https://log-in.test.miljoeportal.dk",
 			"type": "string"
 		},
 		{
 			"key": "IDP_URL_PROD",
-			"value": "https://dev.test.miljoeportal.dk",
+			"value": "https://log-in.miljoeportal.dk",
 			"type": "string"
 		},
 		{
