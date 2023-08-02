@@ -33,8 +33,6 @@ Edit the values of **client_id** and **client_secret** with the provided credent
 
 Select the request **GET Access token**, in the URL and Body tab, your variable config in Collection will use in it. Click **Send** to get **access_token**
 
-![edit_clientid_client_secret](./Images/ProvisioningAPI/edit_clientid_client_secret.png)
-
 ![call_oauthCC_success](./Images/ProvisioningAPI/call_oauthCC_success.png)
 
 Copy the **access_token** above and paste it into the **access_token** variable in your collection
