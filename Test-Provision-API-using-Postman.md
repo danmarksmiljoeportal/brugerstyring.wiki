@@ -1,6 +1,6 @@
 ## Prerequisite
 **Postman Collection**
-- Download the file [BS2-Test-Provision-API](https://github.com/danmarksmiljoeportal/brugerstyring/blob/main/PostmanFile/BS2-Test-Provision-API%20v1.0.postman_collection.json) and import it into your Postman application.
+- Download the latest collection from [Postman File](https://github.com/danmarksmiljoeportal/brugerstyring/tree/main/PostmanFile) and import it into your Postman application.
 
 **Authentication & Authorization**
 
