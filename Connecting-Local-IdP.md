@@ -6,7 +6,7 @@ This guide only applies to federating a Local IdP in a municipality or public or
 
 This guide does not apply to connecting organizations through Statens IT or NemLog-In.
 
-This guide only covers federation with DMP IdP, and does not cover onboarding your users to DMP Brugerstyring
+This guide only covers federation with DMP IdP, and does not cover onboarding your users to DMP Brugerstyring.
 
 # Connection Process
 
