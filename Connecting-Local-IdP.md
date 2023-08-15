@@ -59,7 +59,7 @@ After successfully completing the connection process, DMP can help you onboardin
 | Organisationsnavn | urn:oid:2.5.4.10 | company |
 | objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID |
 
-
+**Note** The AD property mapping represents the typical use of Active Directory. It may be different depending on the specific directory.
 
 
 
