@@ -2,7 +2,7 @@ This guide describes the process of federating a Local IdP with DMP IdP
 
 # Scope
 
-This guide only applies to federating a Local IdP in a municipality or public organization.
+This guide only applies to federating a Local IdP in a municipality or public sector organization.
 
 This guide does not apply to connecting organizations through Statens IT or NemLog-In.
 
