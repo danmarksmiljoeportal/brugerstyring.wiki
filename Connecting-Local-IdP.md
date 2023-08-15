@@ -15,9 +15,9 @@ Before the connection process can start, an organization must have signed a user
 The overall connection process for federating a Local IdP with DMP IdP is:
 
 1. Send SAML2.0 metadata (file or URL) to DMP for your Local IdP test environement. DMP will setup a connection for you on DMP IdP.
-1. Setup SAML2.0 connection to DMP Brugerstyring (TEST) in your Local IdP test environment
-1. Configure your Local IdP to issue claims according to section "Claims Contract"
-1. Use Demo Application (TEST) to verify that all claims are present.
+1. Setup SAML2.0 connection to DMP Brugerstyring (TEST) in your Local IdP test environment. See [DMP IdP Metadata](#dmp-idp-metadata) for links to metadata.
+1. Configure your Local IdP to issue claims according to section [Claims Contract](#claims-contract)
+1. Use Demo Application (TEST) to verify that all claims are present. See [Demo Application](#demo-application)
 1. Send screenshot of claims in Demo Application (TEST) to DMP
 1. Repeat steps 1-5 for your Local IdP in production, when DMP has confirmed that all claims are present.
 
