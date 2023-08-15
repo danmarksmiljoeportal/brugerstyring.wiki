@@ -74,7 +74,7 @@ After successfully completing the connection process, DMP can help you onboardin
 
 ## Name Identifier
 
-The NamedIdentifier must be set to the value of NameID
+The Name Identifier in the SAML2.0 token must be set to the value of NameID
 
 
 
