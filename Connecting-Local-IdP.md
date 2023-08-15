@@ -44,19 +44,19 @@ After successfully completing the connection process, DMP can help you onboardin
 
 | Description | Claim Type | AD Property Mapping | 
 |:----:|-----------|:-----------:|
-| Efternavn (surname) | urn:oid:2.5.4.4 | sn |
-| Fulde Navn (Common Name) | urn:oid:2.5.4.3 | displayName |
-| Brugerid (user id) | urn:oid:0.9.2342.19200300.100.1.1 | sAMAccountName |
+| Surname (Efternavn) | urn:oid:2.5.4.4 | sn |
+| Common Name (Fulde Navn) | urn:oid:2.5.4.3 | displayName |
+| User Id (brugerid) | urn:oid:0.9.2342.19200300.100.1.1 | sAMAccountName |
 | Mailadresse | urn:oid:0.9.2342.19200300.100.1.3 | mail | 
-| Organisationens CVR-nummer | dk:gov:saml:attribute:CvrNumberIdentifier | CVR-nummer |
+| Organisation Id (CVR) | dk:gov:saml:attribute:CvrNumberIdentifier | CVR-nummer |
 | UPN | http://www.miljoeportal.dk/userPrincipalName | userPrincipalName | 
-| Fornavn (first name) | http://www.miljoeportal.dk/givenName | givenName |
-| Postadresse | http://www.miljoeportal.dk/postalAddress | streetAddress |
-| By | http://www.miljoeportal.dk/l | l |
-| Postnummer | http://www.miljoeportal.dk/postalCode | postalCode |
-| Telefonnummer | http://www.miljoeportal.dk/telephoneNumber | telephoneNumber |
+| First Name (Fornavn) | http://www.miljoeportal.dk/givenName | givenName |
+| Postal Address (Postadresse) | http://www.miljoeportal.dk/postalAddress | streetAddress |
+| City (By) | http://www.miljoeportal.dk/l | l |
+| Postal Code (Postnummer) | http://www.miljoeportal.dk/postalCode | postalCode |
+| Phone Number (Telefonnummer) | http://www.miljoeportal.dk/telephoneNumber | telephoneNumber |
 | Mobiltlf | http://www.miljoeportal.dk/mobile | mobile |
-| Organisationsnavn | urn:oid:2.5.4.10 | company |
+| Organization Name (Organisationsnavn) | urn:oid:2.5.4.10 | company |
 | objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID |
 
 **Note** The AD property mapping represents the typical use of Active Directory. It may be different depending on the specific directory.
