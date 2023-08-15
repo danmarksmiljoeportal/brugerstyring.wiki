@@ -8,7 +8,7 @@ This guide does not apply to organizations connecting through Statens IT or NemL
 
 This guide only covers federation with DMP IdP, and does not cover onboarding your users to DMP Brugerstyring.
 
-This guide assumes, that the organization has users in a local Active Directory.
+This guide assumes, that the organization has users in a local Active Directory and uses Active Directory Federation Services (ADFS3.0 or later) to federate with DMP IdP. This guide does not apply to Azure AD.
 
 # Connection Process
 
@@ -60,7 +60,7 @@ After successfully completing the connection process, DMP can help you onboardin
 | Phone Number (Telefonnummer) | http://www.miljoeportal.dk/telephoneNumber | telephoneNumber |
 | Mobiltlf | http://www.miljoeportal.dk/mobile | mobile |
 | Organization Name (Organisationsnavn) | urn:oid:2.5.4.10 | company |
-| objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID |
+| objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID 4) |
 | NameID |  | 3) |
 
 
@@ -70,6 +70,7 @@ After successfully completing the connection process, DMP can help you onboardin
 
 **3)** The value of NameID is set to the value of unique account key
 
+**4)** The value objectGUID in Active Directory must be Base64 encoded using ADFS built-in claim rule functionality.
 
 ## Name Identifier
 
