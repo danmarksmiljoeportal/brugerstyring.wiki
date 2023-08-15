@@ -60,22 +60,15 @@ After successfully completing the connection process, DMP can help you onboardin
 | Phone Number (Telefonnummer) | http://www.miljoeportal.dk/telephoneNumber | telephoneNumber |
 | Mobiltlf | http://www.miljoeportal.dk/mobile | mobile |
 | Organization Name (Organisationsnavn) | urn:oid:2.5.4.10 | company |
-| objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID 4) |
-| NameID |  | 3) |
+| objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID 3) |
+| NameID | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier | 4) |
 
 
 **1)** The AD property mapping represents the typical use of Active Directory. It may be different depending on the specific directory.
 
 **2)** The value of Unique account key is created by concatenating cvr, whenCreated, and objectGuid
 
-**3)** The value of NameID is set to the value of unique account key
+**3)** The value objectGUID in Active Directory must be Base64 encoded using ADFS built-in claim rule functionality.
 
-**4)** The value objectGUID in Active Directory must be Base64 encoded using ADFS built-in claim rule functionality.
-
-## Name Identifier
-
-The Name Identifier in the SAML2.0 token must be set to the value of NameID
-
-
-
+**4)** The value of NameID is set to the value of unique account key
 
