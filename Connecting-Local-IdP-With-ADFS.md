@@ -46,20 +46,15 @@ After successfully completing the connection process, DMP can help you onboardin
 
 | Description | Claim Type | AD Property 1) | 
 |:----:|-----------|:-----------:|
+| First Name (Fornavn) | http://www.miljoeportal.dk/givenName | givenName |
 | Surname (Efternavn) | urn:oid:2.5.4.4 | sn |
 | Common Name (Fulde Navn) | urn:oid:2.5.4.3 | displayName |
+| E-mail | urn:oid:0.9.2342.19200300.100.1.3 | mail | 
+| Organization Name (Organisationsnavn) | urn:oid:2.5.4.10 | company |
+| Organisation Id (CVR) | dk:gov:saml:attribute:CvrNumberIdentifier | CVR-nummer |
 | User Id (brugerid) | urn:oid:0.9.2342.19200300.100.1.1 | sAMAccountName |
 | Unique Account Key | dk:gov:saml:attribute:UniqueAccountKey | 2) |
-| Mailadresse | urn:oid:0.9.2342.19200300.100.1.3 | mail | 
-| Organisation Id (CVR) | dk:gov:saml:attribute:CvrNumberIdentifier | CVR-nummer |
 | UPN | http://www.miljoeportal.dk/userPrincipalName | userPrincipalName | 
-| First Name (Fornavn) | http://www.miljoeportal.dk/givenName | givenName |
-| Postal Address (Postadresse) | http://www.miljoeportal.dk/postalAddress | streetAddress |
-| City (By) | http://www.miljoeportal.dk/l | l |
-| Postal Code (Postnummer) | http://www.miljoeportal.dk/postalCode | postalCode |
-| Phone Number (Telefonnummer) | http://www.miljoeportal.dk/telephoneNumber | telephoneNumber |
-| Mobiltlf | http://www.miljoeportal.dk/mobile | mobile |
-| Organization Name (Organisationsnavn) | urn:oid:2.5.4.10 | company |
 | objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID 3) |
 | NameID | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier | 4) |
 
