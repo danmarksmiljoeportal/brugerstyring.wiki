@@ -47,6 +47,7 @@ After successfully completing the connection process, DMP can help you onboardin
 | Surname (Efternavn) | urn:oid:2.5.4.4 | sn |
 | Common Name (Fulde Navn) | urn:oid:2.5.4.3 | displayName |
 | User Id (brugerid) | urn:oid:0.9.2342.19200300.100.1.1 | sAMAccountName |
+| Unique Account Key | dk:gov:saml:attribute:UniqueAccountKey | |
 | Mailadresse | urn:oid:0.9.2342.19200300.100.1.3 | mail | 
 | Organisation Id (CVR) | dk:gov:saml:attribute:CvrNumberIdentifier | CVR-nummer |
 | UPN | http://www.miljoeportal.dk/userPrincipalName | userPrincipalName | 
