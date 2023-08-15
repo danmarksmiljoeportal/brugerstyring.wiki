@@ -44,7 +44,7 @@ After successfully completing the connection process, DMP can help you onboardin
 
 # Claims Contract
 
-| Description | Claim Type | AD Property Mapping 1) | 
+| Description | Claim Type | AD Property 1) | 
 |:----:|-----------|:-----------:|
 | Surname (Efternavn) | urn:oid:2.5.4.4 | sn |
 | Common Name (Fulde Navn) | urn:oid:2.5.4.3 | displayName |
