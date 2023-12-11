@@ -49,6 +49,39 @@ After successfully completing the connection process, DMP can help onboarding lo
 | User Id (brugerid) | http://schemas.microsoft.com/identity/claims/objectidentifier |
 | Organisation Id (CVR) | dk:gov:saml:attribute:CvrNumberIdentifier |
 
+# Azure AD Configuration
+
+Open Azure AD -> *Enterprise applications*:
+
+![azure_ad_enterprise_application](./Images/AzureAD/azure_ad_enterprise_application.png)
+
+Select *New application* -> *Create your own application*:
+
+![azure_ad_create_application](./Images/AzureAD/azure_ad_create_application.png)
+
+Open the newly created application -> *Set up single sign on*
+
+![azure_ad_setup_sso](./Images/AzureAD/azure_ad_setup_sso.png)
+
+Select the SAML option. On the SAML configuration page, select the **Upload metadata file** option. Download the metadata file at https://log-in.test.miljoeportal.dk/runtime/saml2auth/metadata.idp (Opens in new window or tab) and upload it. Click to save on the next screen. The result will look like this:
+
+![azure_ad_setup_sso](./Images/AzureAD/azure_ad_sso_setup_metadata.png)
+
+To import the Azure AD metadata to the newly created IdP, use the following metadata link:
+
+![azure_ad_setup_sso](./Images/AzureAD/azure_ad_sso_metadata_link.png)
+
+## Troubleshooting 
+
+This is a possible error that may occur
+
+![azure_ad_error](./Images/AzureAD/azure_ad_error.png)
+
+To fix the error, the users of the Team need to be added to the 
+
+![azure_ad_empty_user](./Images/AzureAD/azure_ad_empty_user.png)
+
+
 # Identify Configuration
 
 ## Identity Provider
@@ -73,7 +106,6 @@ Configure the _Interceptor_
 
 Configure the _Claim rules_. See [Claim Transformation](#claim-transformation)
 
-
 ## Claim Transformation
 
 The purpose of claim transformation is to map Azure AD claims to the corresponding DMP Identity.
@@ -91,3 +123,5 @@ Configure the Claim Transformation in the _Claim Rules_ tab of the Identity Prov
 ![claim_rules](./Images/AzureAD/claim_rules.png)
 
 Try to log in.
+
+
