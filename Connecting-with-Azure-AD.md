@@ -77,7 +77,7 @@ This is a possible error that may occur
 
 ![azure_ad_error](./Images/AzureAD/azure_ad_error.png)
 
-To fix the error, the users of the Team need to be added to the 
+To fix the error, the users of the Team need to be added to the Application
 
 ![azure_ad_empty_user](./Images/AzureAD/azure_ad_empty_user.png)
 
