@@ -65,7 +65,7 @@ Open the newly created application > **Set up single sign on**
 
 Select the SAML option. On the SAML configuration page, select the **Upload metadata file** option. Download the metadata file at [DMP IdP Metadata](#dmp-idp-metadata) (Opens in new window or tab) and upload it. Click to save on the next screen. The result will look like this:
 
-![azure_ad_setup_sso](./Images/AzureAD/azure_ad_sso_setup_metadata.png)
+![azure_ad_sso_setup_metadata](./Images/AzureAD/azure_ad_sso_setup_metadata.png)
 
 Select **Edit** in the **Attributes & Claims section**. On the
 **Attributes & Claims** blade, select the required claim that you want to modify. 
@@ -76,13 +76,13 @@ Enter the constant value without quotes in the **Source attribute** as per your 
 
 To import the Azure AD metadata to the newly created IdP, use the following metadata link:
 
-![azure_ad_setup_sso](./Images/AzureAD/azure_ad_sso_metadata_link.png)
+![azure_ad_sso_metadata_link_import](./Images/AzureAD/azure_ad_sso_metadata_link_import.png)
 
 ## Troubleshooting 
 
 This is a possible error that may occur
 
-![azure_ad_error](./Images/AzureAD/azure_ad_error.png)
+![azure_ad_possible_error](./Images/AzureAD/azure_ad_possible_error.png)
 
 To fix the error, the users of the Team need to be added to the Application
 
