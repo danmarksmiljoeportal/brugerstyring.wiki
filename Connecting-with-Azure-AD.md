@@ -51,21 +51,28 @@ After successfully completing the connection process, DMP can help onboarding lo
 
 # Azure AD Configuration
 
-Open Azure AD -> *Enterprise applications*:
+Open Azure AD > **Enterprise applications**:
 
 ![azure_ad_enterprise_application](./Images/AzureAD/azure_ad_enterprise_application.png)
 
-Select *New application* -> *Create your own application*:
+Select **New application** > **Create your own application**:
 
 ![azure_ad_create_application](./Images/AzureAD/azure_ad_create_application.png)
 
-Open the newly created application -> *Set up single sign on*
+Open the newly created application > **Set up single sign on**
 
 ![azure_ad_setup_sso](./Images/AzureAD/azure_ad_setup_sso.png)
 
-Select the SAML option. On the SAML configuration page, select the **Upload metadata file** option. Download the metadata file at https://log-in.test.miljoeportal.dk/runtime/saml2auth/metadata.idp (Opens in new window or tab) and upload it. Click to save on the next screen. The result will look like this:
+Select the SAML option. On the SAML configuration page, select the **Upload metadata file** option. Download the metadata file at [DMP IdP Metadata](#dmp-idp-metadata) (Opens in new window or tab) and upload it. Click to save on the next screen. The result will look like this:
 
 ![azure_ad_setup_sso](./Images/AzureAD/azure_ad_sso_setup_metadata.png)
+
+Select **Edit** in the **Attributes & Claims section**. On the
+**Attributes & Claims** blade, select the required claim that you want to modify. 
+
+Enter the constant value without quotes in the **Source attribute** as per your organization and select **Save**.
+
+![azure_ad_constant_value](./Images/AzureAD/azure_ad_constant_value.png)
 
 To import the Azure AD metadata to the newly created IdP, use the following metadata link:
 
@@ -80,7 +87,6 @@ This is a possible error that may occur
 To fix the error, the users of the Team need to be added to the Application
 
 ![azure_ad_empty_user](./Images/AzureAD/azure_ad_empty_user.png)
-
 
 # Identify Configuration
 
