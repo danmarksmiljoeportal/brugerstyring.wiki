@@ -70,11 +70,11 @@ Select the SAML option. On the SAML configuration page, select the **Upload meta
 Select **Edit** in the **Attributes & Claims section**. On the
 **Attributes & Claims** blade, select the required claim that you want to modify. 
 
-Enter the constant value without quotes in the **Source attribute** as per your organization and select **Save**.
+Enter the constant value in the **Source attribute** as per your organization and select **Save**.
 
 ![azure_ad_constant_value](./Images/AzureAD/azure_ad_constant_value.png)
 
-To import the Azure AD metadata to the newly created IdP, use the following metadata link:
+When setting up an upstream Identity Provider for Azure AD in Identify, you'll require the metadata link shown in the screenshot below: 
 
 ![azure_ad_sso_metadata_link_import](./Images/AzureAD/azure_ad_sso_metadata_link_import.png)
 
