@@ -74,7 +74,7 @@ Enter the constant value in the **Source attribute** as per your organization an
 
 ![azure_ad_constant_value](./Images/AzureAD/azure_ad_constant_value.png)
 
-When setting up an upstream Identity Provider for Azure AD in Identify, you'll require the metadata link shown in the screenshot below: 
+When asking DMP to setup a federation, you need to provide the metadata link shown in the screenshot below: 
 
 ![azure_ad_sso_metadata_link_import](./Images/AzureAD/azure_ad_sso_metadata_link_import.png)
 
@@ -87,47 +87,5 @@ This is a possible error that may occur
 To fix the error, the users of the Team need to be added to the Application
 
 ![azure_ad_empty_user](./Images/AzureAD/azure_ad_empty_user.png)
-
-# Identify Configuration
-
-## Identity Provider
-
-Create a new Identity Provider and only enable applications that are allowed to log in with the new IdP.
-
-![enable_applications](./Images/AzureAD/enable_applications.png)
-
-Import the Azure AD metadata connection.
-
-![upload_metadata](./Images/AzureAD/upload_metadata.png)
-
-Specify the domain name to login with Azure AD Idp. _(E.g: globeteam.com)_
-
-![email_domain](./Images/AzureAD/email_domain.png)
-
-Configure the _Interceptor_
-
-![enable_interceptor](./Images/AzureAD/enable_interceptor.png)
-
-![interceptor_settings](./Images/AzureAD/interceptor_settings.png)
-
-Configure the _Claim rules_. See [Claim Transformation](#claim-transformation)
-
-## Claim Transformation
-
-The purpose of claim transformation is to map Azure AD claims to the corresponding DMP Identity.
-
-Create a new claim transformation
-
-![claim_transformation](./Images/AzureAD/claim_transformation.png)
-
-In the _Settings_ tab, include the following details in the configuration
-
-![claim_transformation_settings](./Images/AzureAD/claim_transformation_settings.png)
-
-Configure the Claim Transformation in the _Claim Rules_ tab of the Identity Provider created earlier
-
-![claim_rules](./Images/AzureAD/claim_rules.png)
-
-Try to log in.
 
 
