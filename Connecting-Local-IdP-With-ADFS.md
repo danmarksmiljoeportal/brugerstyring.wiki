@@ -67,6 +67,6 @@ After successfully completing the connection process, DMP can help you onboardin
 
 **4)** The value `objectGUID` in Active Directory must be Base64 encoded using ADFS built-in claim rule functionality.
 
-**5)** The value of `NameID` is set to the value of unique account key
+**5)** The value of `NameID` is set to the value of `Unique Account Key`
 
 
