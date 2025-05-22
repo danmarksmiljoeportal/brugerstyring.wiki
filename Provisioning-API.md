@@ -13,8 +13,8 @@ To authenticate and authorize access to the BS2 External API, it relies on the t
 
 | Environment | IdP | Endpoint | Swagger | 
 | ------ | ------ | ------ | ----- |
-| TEST | https://log-in.test.miljoeportal.dk | https://brugerstyring.test.miljoeportal.dk/external/api/ | https://brugerstyring.test.miljoeportal.dk/external/api/swagger/index.html |
-| PROD | https://log-in.miljoeportal.dk | https://brugerstyring.miljoeportal.dk/external/api/ | https://brugerstyring.miljoeportal.dk/external/api/swagger/index.html |
+| TEST | https://log-in.test.miljoeportal.dk | https://test.brugerstyring.dk/external/api/ | https://test.brugerstyring.dk/external/api/swagger/index.html |
+| PROD | https://log-in.miljoeportal.dk | https://brugerstyring.dk/external/api/ | https://brugerstyring.dk/external/api/swagger/index.html |
 
 ## How to use Provisioning API
 ### 1. Postman (client credentials flow)
