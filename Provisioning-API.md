@@ -252,6 +252,8 @@ public class RoleView
     public string Name { get; set; }
     public string Description { get; set; }
     public Guid ApplicationId { get; set; }
+    public Guid? OrganizationId { get; set; }
+    public string? OrganizationName { get; set; }
 }
 
 public class ErrorResponse
@@ -435,6 +437,8 @@ public class RoleView
     public string Name { get; set; }
     public string Description { get; set; }
     public Guid ApplicationId { get; set; }
+    public Guid? OrganizationId { get; set; }
+    public string? OrganizationName { get; set; }
 }
 
 public class ErrorResponse
@@ -526,6 +530,8 @@ public class RoleView
     public string Name { get; set; }
     public string Description { get; set; }
     public Guid ApplicationId { get; set; }
+    public Guid? OrganizationId { get; set; }
+    public string? OrganizationName { get; set; }
 }
 
 public class ErrorResponse
