@@ -56,6 +56,7 @@ After successfully completing the connection process, DMP can help you onboardin
 | Unique Account Key | dk:gov:saml:attribute:UniqueAccountKey | 3) |
 | UPN | http://www.miljoeportal.dk/userPrincipalName | userPrincipalName | 
 | objectGUID | http://www.miljoeportal.dk/objectGUID | objectGUID 4) |
+| User account creation timestamp | http://www.miljoeportal.dk/whenCreated | whenCreated |
 | NameID | http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier | 5) |
 
 
