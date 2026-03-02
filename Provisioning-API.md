@@ -181,14 +181,23 @@ public async Task CreateUser()
 }
 ```
 
-#### c. Assign role assignments to a user
+#### c. Add role assignments to an user
 
-![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
+Adds one or more role-assignments to a specific user within the caller's organization. This is an additive operation — nothing is removed.
+
+**Behavior**
+
+•	Only roles that are delegated to or owned by the caller's organization (resolved from the CVR claim in the token) can be assigned.
+•	Existing role-assignments are never removed. Use PUT if a full replacement is needed.
+•	If the role is already assigned to the user within the caller's organization, the operation performs an upsert — only the ExpirationTime is updated.
+•	If the role is already assigned with the same expiration time, the call is a no-op for that entry.
+•	On-behalf-of (OBO) role-assignments — role-assignments belonging to other organizations — are never touched.
+•	ExpirationTime must be in the future if provided.
 
 **curl**
 
 ``` 
-curl --location --request PUT 'https://brugerstyring.test.miljoeportal.dk/external/api/users/1231456/role-assignments' \
+curl --location --request POST 'https://brugerstyring.test.miljoeportal.dk/external/api/users/1231456/role-assignments' \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
 --data '{
@@ -211,13 +220,13 @@ sequenceDiagram
     participant Application Layer
     participant Persistence Layer
 
-    Client->> API Layer: PUT /users/{externalUserId}/role-assignments
+    Client->> API Layer: POST /users/{externalUserId}/role-assignments
 
-    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.AddUserRoleAssignments <br/> 
 
-    API Layer ->> Application Layer: UpdateUserRoleAssignments()
+    API Layer ->> Application Layer: AddUserRoleAssignments()
     Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
-    Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
+    Application Layer ->> Persistence Layer: AddUserRoleAssignments()
     Persistence Layer -->> Application Layer: Response
     Application Layer -->>  API Layer: Response
     API Layer -->> Client: Response
@@ -227,12 +236,12 @@ sequenceDiagram
 
 ``` C#
 //Model
-public class UpdateUserRoleAssignmentsCommand
+public class AddUserRoleAssignmentsCommand
 {
-    public IList<UpdateUserRoleAssignmentCommand> UserRoleAssignments { get; set; } = null!;
+    public IList<AddUserRoleAssignmentCommand> UserRoleAssignments { get; set; } = null!;
 }
 
-public class UpdateUserRoleAssignmentCommand
+public class AddUserRoleAssignmentCommand
 {
     public Guid RoleId { get; set; }
 
@@ -263,7 +272,7 @@ public class ErrorResponse
 }
 
 //Action
-public async Task AssignRoleAssignment()
+public async Task AddRoleAssignment()
 {
     try
     {
@@ -277,11 +286,11 @@ public async Task AssignRoleAssignment()
 
         string externalUserId = "{{external_user_id}}";
 
-        var request = new UpdateUserRoleAssignmentsCommand
+        var request = new AddUserRoleAssignmentsCommand
         {
-            UserRoleAssignments = new List<UpdateUserRoleAssignmentCommand>()
+            UserRoleAssignments = new List<AddUserRoleAssignmentCommand>()
             {
-                new UpdateUserRoleAssignmentCommand
+                new AddUserRoleAssignmentCommand
                 {
                     RoleId = new Guid("75556FEF-C910-4E1D-A9C0-B89BAFD5272B"),
                     ExpirationTime = DateTime.UtcNow.AddHours(1)
@@ -292,7 +301,7 @@ public async Task AssignRoleAssignment()
         var jsonRequest = JsonConvert.SerializeObject(request);
         var httpContent = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
 
-        HttpResponseMessage response = await httpClient.PutAsync($"/users/{externalUserId}/role-assignments", httpContent);
+        HttpResponseMessage response = await httpClient.PostAsync($"/users/{externalUserId}/role-assignments", httpContent);
         var responseContent = await response.Content.ReadAsStringAsync();
 
         if (response.IsSuccessStatusCode)
@@ -312,6 +321,8 @@ public async Task AssignRoleAssignment()
 ```
 
 #### d. Update role assignments for an user
+
+Performs a full replacement of a user's role-assignments within the caller's organization. All existing role-assignments in the caller's organization are deleted and replaced with the provided list. OBO role-assignments in other organizations are not affected by this operation.
 
 ![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
 
