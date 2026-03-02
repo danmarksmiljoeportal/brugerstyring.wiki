@@ -186,13 +186,12 @@ public async Task CreateUser()
 Adds one or more role-assignments to a specific user within the caller's organization. This is an additive operation — nothing is removed.
 
 **Behavior**
-
-•	Only roles that are delegated to or owned by the caller's organization (resolved from the CVR claim in the token) can be assigned.
-•	Existing role-assignments are never removed. Use PUT if a full replacement is needed.
-•	If the role is already assigned to the user within the caller's organization, the operation performs an upsert — only the ExpirationTime is updated.
-•	If the role is already assigned with the same expiration time, the call is a no-op for that entry.
-•	On-behalf-of (OBO) role-assignments — role-assignments belonging to other organizations — are never touched.
-•	ExpirationTime must be in the future if provided.
+- Only roles that are delegated to or owned by the caller's organization (resolved from the CVR claim in the token) can be assigned.
+- Existing role-assignments are never removed. Use PUT if a full replacement is needed.
+- If the role is already assigned to the user within the caller's organization, the operation performs an upsert — only the ExpirationTime is updated.
+- If the role is already assigned with the same expiration time, the call is a no-op for that entry.
+- On-behalf-of (OBO) role-assignments — role-assignments belonging to other organizations — are never touched.
+- ExpirationTime must be in the future if provided.
 
 **curl**
 
