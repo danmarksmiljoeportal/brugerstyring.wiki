@@ -311,7 +311,137 @@ public async Task AssignRoleAssignment()
 }
 ```
 
-#### d. Remove a RA from a user
+#### d. Update role assignments for an user
+
+![assign_role_api](./Images/ProvisioningAPI/assign_role_api.png)
+
+**curl**
+
+``` 
+curl --location --request PUT 'https://brugerstyring.test.miljoeportal.dk/external/api/users/1231456/role-assignments' \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsIng1dCI6Il9YSkp6U210aHBlTXFydHdLZEZ6UFNjSnlNNCIsInR5cCI6IkpXVCJ9MjUJE-_NPrl3PGE0p4tNQgFpMsCni--V7kBoEJjiEPXs_Aorq2FWRW_jRjQJU-A6vjTo9eR3Mbc1oYGkpis5gQ-kJupbYggbgVk1t9Ri8bvUr467CPRflh8bmirO-WOHztpraC66LwQEOFCORCJjKzhSm1hB9XfOmH0-Bg_Q1HIfO-nnV7GrcNoGBP3w0hyHK-U7LXR00_wfv0Pom4-TDeBeYA_g' \
+--data '{
+    "userRoleAssignments": [
+        {
+            "roleId": "75556FEF-C910-4E1D-A9C0-B89BAFD5272B",
+            "expirationTime": "2023-07-13T19:23:11.794Z"
+        }
+    ]
+}'
+```
+
+**Sequence diagram**
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API Layer
+    participant Application Layer
+    participant Persistence Layer
+
+    Client->> API Layer: PUT /users/{externalUserId}/role-assignments
+
+    API Layer ->> API Layer: Check permission <br/>Resolve IUserService.UpdateUserRoleAssignments <br/> 
+
+    API Layer ->> Application Layer: UpdateUserRoleAssignments()
+    Application Layer ->> Application Layer: Validate CVR <br/> Validate model<br/> 
+    Application Layer ->> Persistence Layer: UpdateUserRoleAssignments()
+    Persistence Layer -->> Application Layer: Response
+    Application Layer -->>  API Layer: Response
+    API Layer -->> Client: Response
+```
+
+**Sample C# source code**
+
+``` C#
+//Model
+public class UpdateUserRoleAssignmentsCommand
+{
+    public IList<UpdateUserRoleAssignmentCommand> UserRoleAssignments { get; set; } = null!;
+}
+
+public class UpdateUserRoleAssignmentCommand
+{
+    public Guid RoleId { get; set; }
+
+    public DateTime? ExpirationTime { get; set; }
+}
+
+public class UserRoleAssignmentView
+{
+    public RoleView Role { get; set; }
+    public DateTime? ExpirationTime { get; set; }
+}
+
+public class RoleView
+{
+    public Guid Id { get; set; }
+    public string Attribute { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public Guid ApplicationId { get; set; }
+    public Guid? OrganizationId { get; set; }
+    public string? OrganizationName { get; set; }
+}
+
+public class ErrorResponse
+{
+    public int StatusCode { get; set; }
+    public string ErrorMessage { get; set; }
+}
+
+//Action
+public async Task AssignRoleAssignment()
+{
+    try
+    {
+        string baseURL = "https://brugerstyring.test.miljoeportal.dk/external/api";
+        string accessToken = "{{your_access_token}}";
+
+        HttpClient httpClient = new HttpClient();
+        httpClient.BaseAddress = new Uri(baseURL);
+        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+
+        string externalUserId = "{{external_user_id}}";
+
+        var request = new UpdateUserRoleAssignmentsCommand
+        {
+            UserRoleAssignments = new List<UpdateUserRoleAssignmentCommand>()
+            {
+                new UpdateUserRoleAssignmentCommand
+                {
+                    RoleId = new Guid("75556FEF-C910-4E1D-A9C0-B89BAFD5272B"),
+                    ExpirationTime = DateTime.UtcNow.AddHours(1)
+                },
+            }
+        };
+
+        var jsonRequest = JsonConvert.SerializeObject(request);
+        var httpContent = new StringContent(jsonRequest, Encoding.UTF8, "application/json");
+
+        HttpResponseMessage response = await httpClient.PutAsync($"/users/{externalUserId}/role-assignments", httpContent);
+        var responseContent = await response.Content.ReadAsStringAsync();
+
+        if (response.IsSuccessStatusCode)
+        {
+            var result = JsonConvert.DeserializeObject<List<UserRoleAssignmentView>>(responseContent);
+        }
+        else
+        {
+            var resultError = JsonConvert.DeserializeObject<ErrorResponse>(responseContent);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("An error occurred: " + ex);
+    }
+}
+```
+
+#### e. Remove a RA from a user
 
 ![remove_role_assignment_user_api](./Images/ProvisioningAPI/remove_role_assignment_user_api.png)
 
@@ -391,7 +521,7 @@ public async Task RemoveRoleAssignment()
 }
 ```
 
-#### e. Read all available roles
+#### f. Read all available roles
 
 ![read_all_available_roles](./Images/ProvisioningAPI/read_all_available_roles.png)
 
@@ -479,7 +609,7 @@ public async Task ReadAllAvailableRoles()
 }
 ```
 
-#### f. Read role assignments of a user
+#### g. Read role assignments of a user
 
 ![read_role_assignments_user_api](./Images/ProvisioningAPI/read_role_assignments_user_api.png)
 
@@ -573,7 +703,7 @@ public static async Task ListRoleAssignmentForUser()
     }
 }
 ```
-#### g. Full synchronization of role assignments for a user
+#### h. Full synchronization of role assignments for a user
 
 To synchronize role assignments of a user from your local IAM to the BS2, you can use the `PUT /users/{externalUserId}/role-assignments` endpoint. The endpoint works by deleting all existing role assignments of the user in the context organization before updating new role assignments. Because the list of available roles may have changed since the last synchronization, you can use the `GET /roles` endpoint to [read all available roles](#e-read-all-available-roles) first.
 
